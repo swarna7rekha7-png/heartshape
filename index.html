@@ -16,48 +16,56 @@
 body {
     background: radial-gradient(circle, #351027, #100512);
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     font-family: Arial, sans-serif;
+    padding: 10px;
 }
 
 h1 {
     color: #ff8bbd;
-    font-size: clamp(24px, 5vw, 38px);
+    font-size: clamp(20px, 5vw, 38px);
     text-align: center;
     text-shadow: 0 0 20px #ff147f;
-    margin: 15px;
+    margin: 8px;
 }
 
 p {
     color: #ffd1e5;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
     text-align: center;
+    font-size: clamp(12px, 3vw, 16px);
 }
 
 canvas {
-    width: min(95vw, 850px);
+    display: block;
+    width: min(94vw, 680px);
     height: auto;
+    max-height: 72svh;
+    object-fit: contain;
     filter: drop-shadow(0 0 18px #ff238b);
 }
 
 .footer {
     color: #ffb4d3;
-    margin: 10px;
-    font-size: 14px;
+    margin: 5px;
+    font-size: 13px;
     text-align: center;
 }
 
 .floating {
-    position: absolute;
+    position: fixed;
     color: #ff4d91;
     font-size: 20px;
     animation: float 7s linear infinite;
     opacity: 0;
     pointer-events: none;
+    z-index: -1;
 }
 
 @keyframes float {
@@ -87,8 +95,6 @@ canvas {
 
 <script>
 
-// 20 ways to say I LOVE YOU
-
 const languages = [
     "I LOVE YOU",
     "मैं तुमसे प्यार करता हूँ",
@@ -115,14 +121,10 @@ const languages = [
 const canvas = document.getElementById("heart");
 const ctx = canvas.getContext("2d");
 
-// Check whether a point is inside a heart
-
 function isInsideHeart(x, y) {
     const a = x*x + y*y - 1;
     return a*a*a - x*x*y*y*y <= 0;
 }
-
-// Colours
 
 const colors = [
     "#ff1744",
@@ -134,8 +136,6 @@ const colors = [
     "#ffc0cb",
     "#ff3377"
 ];
-
-// Draw heart using multilingual text
 
 function drawHeart() {
 
@@ -158,7 +158,6 @@ function drawHeart() {
         for (let col = -7; col <= 7; col++) {
 
             const x = col * columnGap;
-
             const normalizedX = x / scale;
 
             if (isInsideHeart(normalizedX, normalizedY)) {
@@ -175,7 +174,6 @@ function drawHeart() {
 
                 ctx.shadowColor = color;
                 ctx.shadowBlur = 9;
-
                 ctx.fillStyle = color;
 
                 ctx.fillText(
@@ -192,8 +190,6 @@ function drawHeart() {
 
     ctx.shadowBlur = 0;
 }
-
-// Draw the heart
 
 drawHeart();
 
