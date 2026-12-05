@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Heart Full of Love ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle, #351027, #100512);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: #ff8bbd;
+    font-size: clamp(24px, 5vw, 38px);
+    text-align: center;
+    text-shadow: 0 0 20px #ff147f;
+    margin: 15px;
+}
+
+p {
+    color: #ffd1e5;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+canvas {
+    width: min(95vw, 850px);
+    height: auto;
+    filter: drop-shadow(0 0 18px #ff238b);
+}
+
+.footer {
+    color: #ffb4d3;
+    margin: 10px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.floating {
+    position: absolute;
+    color: #ff4d91;
+    font-size: 20px;
+    animation: float 7s linear infinite;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 0.8; }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>A HEART FULL OF LOVE ❤️</h1>
+<p>20 Languages • One Beautiful Message</p>
+
+<canvas id="heart" width="1000" height="850"></canvas>
+
+<div class="footer">
+    Different Languages, One Universal Feeling ❤️
+</div>
+
+<script>
+
+// 20 ways to say I LOVE YOU
+
+const languages = [
+    "I LOVE YOU",
+    "मैं तुमसे प्यार करता हूँ",
+    "నేను నిన్ను ప్రేమిస్తున్నాను",
+    "நான் உன்னை காதலிக்கிறேன்",
+    "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
+    "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
+    "আমি তোমাকে ভালোবাসি",
+    "میں تم سے محبت کرتا ہوں",
+    "أحبك",
+    "JE T'AIME",
+    "TE AMO",
+    "ICH LIEBE DICH",
+    "TI AMO",
+    "EU TE AMO",
+    "Я ТЕБЯ ЛЮБЛЮ",
+    "ΣΕ ΑΓΑΠΩ",
+    "SENI SEVIYORUM",
+    "AKU CINTA KAMU",
+    "愛してる",
+    "사랑해"
+];
+
+const canvas = document.getElementById("heart");
+const ctx = canvas.getContext("2d");
+
+// Check whether a point is inside a heart
+
+function isInsideHeart(x, y) {
+    const a = x*x + y*y - 1;
+    return a*a*a - x*x*y*y*y <= 0;
+}
+
+// Colours
+
+const colors = [
+    "#ff1744",
+    "#ff4081",
+    "#ff80ab",
+    "#ffb6c1",
+    "#ff69b4",
+    "#ff0055",
+    "#ffc0cb",
+    "#ff3377"
+];
+
+// Draw heart using multilingual text
+
+function drawHeart() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const centerX = 500;
+    const centerY = 410;
+    const scale = 310;
+
+    const rowGap = 34;
+    const columnGap = 115;
+
+    let index = 0;
+
+    for (let row = -35; row <= 35; row++) {
+
+        const y = row * rowGap;
+        const normalizedY = -y / scale;
+
+        for (let col = -7; col <= 7; col++) {
+
+            const x = col * columnGap;
+
+            const normalizedX = x / scale;
+
+            if (isInsideHeart(normalizedX, normalizedY)) {
+
+                const message =
+                    languages[index % languages.length];
+
+                const color =
+                    colors[index % colors.length];
+
+                ctx.font = "bold 19px Arial, sans-serif";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+
+                ctx.shadowColor = color;
+                ctx.shadowBlur = 9;
+
+                ctx.fillStyle = color;
+
+                ctx.fillText(
+                    message,
+                    centerX + x,
+                    centerY + y,
+                    columnGap - 5
+                );
+
+                index++;
+            }
+        }
+    }
+
+    ctx.shadowBlur = 0;
+}
+
+// Draw the heart
+
+drawHeart();
+
+// Floating hearts animation
+
+function createFloatingHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating";
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 9000);
+}
+
+setInterval(createFloatingHeart, 350);
+
+</script>
+
+</body>
+</html>
